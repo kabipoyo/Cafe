@@ -7,6 +7,8 @@ from globals import *
 
 @bot.event
 async def on_ready():
+    await bot.add_cog(__BGM(bot=bot))
+    await bot.add_cog(__others(bot=bot))
     print(bot.user.name)  # Botの名前
     print(bot.user.id)  # ID
     print(discord.__version__)  # discord.pyのバージョン
@@ -134,11 +136,9 @@ class __others(commands.Cog, name= 'others'):
     @commands.is_owner()
     async def sd(self, ctx):
         """(owner) Shutdown me"""
-        await ctx.bot.logout()
+        await ctx.bot.close()
         print("Bye!!")
 
 
 # botの接続と起動
-bot.add_cog(__BGM(bot=bot))
-bot.add_cog(__others(bot=bot))
 bot.run(TOKEN)

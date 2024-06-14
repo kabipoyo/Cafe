@@ -11,7 +11,10 @@ PREFIX = '%'
 
 intents = discord.Intents.default()
 intents.members = True # get_member に必要
-bot = commands.Bot(command_prefix=PREFIX) # 接続に使用するオブジェクト
+intents.message_content = True
+intents.guilds = True
+intents.voice_states = True
+bot = commands.Bot(command_prefix=PREFIX, intents=intents) # 接続に使用するオブジェクト
 VC = None
 
 def is_admin(message):
