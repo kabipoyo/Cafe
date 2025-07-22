@@ -2,3 +2,5 @@ __pycache__
 .env
 sample.py
 ffmpeg-master-latest-win64-gpl-shared
+temp
+*.wav
