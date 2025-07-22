@@ -1,5 +1,15 @@
 from discord.ext import commands
-from docs import *
+
+def change_log():
+    text = "Ver.1.0\n"
+    text+= "まともにしたので初投稿です\n"
+    return text
+    text = "Ver.1.0β\n"
+    text+= "discord.py 2.3.2 に対応しました\n"
+    return text
+    text = "Ver.1.0α\n"
+    text+= "初投稿です\n"
+    return text
 
 class Others(commands.Cog, name='others'):
     """Utility commands and error handling"""
