@@ -43,7 +43,6 @@ class AudioStatus:
                 self.playing.set()
 
             source = discord.FFmpegPCMAudio(track, executable=self.ffmpeg_exec)
-            # 音量0.5（デフォルトの半分）に設定
             volume_source = discord.PCMVolumeTransformer(source, volume=0.2)
             self.vc.play(volume_source, after=_after)
 

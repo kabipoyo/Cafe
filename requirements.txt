@@ -1,0 +1,5 @@
+discord.py[voice]==2.7.1
+python-dotenv==1.2.4
+
+# discord.py 2.7.1 requires the davey 0.1 voice API (Rapptz/discord.py#10548).
+davey==0.1.7

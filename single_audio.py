@@ -13,7 +13,7 @@ class SingleAudio(commands.Cog, name='single_audio'):
             'bin',
             'ffmpeg.exe'
         )
-        self.audio_file = "C:/Users/washi/Videos/一時保存/バチコン９.mp3"
+        self.audio_file = "C:/Users/washi/Videos/バチコン/salmon_run_grill.mp3"
         self.vc = None
         self.current_position = 0.0
         self.play_start_time = None
@@ -46,7 +46,8 @@ class SingleAudio(commands.Cog, name='single_audio'):
             executable=self.ffmpeg_executable,
             **opts
         )
-        self.vc.play(src)
+        volume_source = discord.PCMVolumeTransformer(src, volume=1.0)
+        self.vc.play(volume_source)
         await ctx.send('最初から再生を開始しました。')
 
     @commands.command(name='seek')
